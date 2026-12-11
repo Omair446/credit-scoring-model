@@ -10,11 +10,12 @@ st.set_page_config(
 )
 
 package = joblib.load("credit_scoring_model.pkl")
+
 model = package["model"]
 threshold = package["threshold"]
 features = package["features"]
 
-st.title("Credit Scoring AI")
+st.title("💳 Credit Scoring AI")
 st.write("Machine Learning Based Credit Default Risk Assessment System")
 
 st.info(
@@ -143,6 +144,14 @@ if submitted:
     st.subheader("Applicant Information")
     st.dataframe(applicant, use_container_width=True)
 
+    st.subheader("Model Debug Information")
+
+    st.write("Model Probability:", probability)
+    st.write("Model Threshold:", threshold)
+    st.write("Model Name:", package["model_name"])
+    st.write("Number of Features:", len(features))
+    st.write("Feature Order:", features)
+
     st.caption(
         "This prediction is a machine learning estimate, "
         "not a guaranteed outcome or an actual lending decision."
@@ -151,6 +160,7 @@ if submitted:
 st.divider()
 
 st.subheader("About This Model")
+
 st.write("Model:", package["model_name"])
 st.write("Dataset: UCI Default of Credit Card Clients")
 st.write("Input Features:", len(features))
